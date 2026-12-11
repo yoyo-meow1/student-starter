@@ -4,10 +4,32 @@ import java.util.Scanner;
 /** Student-owned game entry point; replace this message with your own implementation. */
 
 public final class Main {
+    private static Combatant chooseCombatant(Scanner console) {
+        while (true) {
+            System.out.println("Choose your combatant:");
+            System.out.println("1 - Standard");
+            System.out.println("2 - Guardian");
+            System.out.println("3 - Striker");
+
+            int choice = ConsoleChoice.read(console, 1, 3);
+
+            switch (choice) {
+                case 1:
+                    return new PlayerStandard("player");
+                case 2:
+                    return new PlayerGuardian("player");
+                case 3:
+                    return new PlayerStriker("player");
+                default:
+                    System.out.println("Please enter 1, 2, or 3.");
+            }
+        }
+    }
+
     public static void main(String[] args){
         /**lets start writing our game */
         Scanner console = new Scanner(System.in);
-        Player player = new Player("player", 100, 5, false, 10);
+        Combatant player = chooseCombatant(console);
         Enemy enemy1 = new Enemy("enemy", 30);
         Enemy enemy2 = new Enemy("enemy", 45);
         Enemy[] enemies = {enemy1, enemy2};
@@ -16,7 +38,7 @@ public final class Main {
             enemyCount++;
             boolean enemyisalive = true;
             System.out.println("A wild " + enemy.getName() + " appears with " + enemy.getHP() + " HP!");
-            player.changeDefense(false);
+            player.setDefense(false);
             while (enemyisalive){
                 System.out.println("What would you like to do?");
                 System.out.println("1 - Attack");
@@ -41,7 +63,7 @@ public final class Main {
                         resourceBreak = player.Special(enemy);
                         break;
                     case 3:
-                        player.changeDefense(true);
+                        player.setDefense(true);
                         break;
                     case 4:
                         player.recover();
@@ -77,14 +99,13 @@ public final class Main {
                     selectedReward = Reward.POWER;
                 }
 
-                // עכשיו אפשר להשתמש ב-switch אלגנטי ונקי לפי ה-enum
                 if (selectedReward != null) {
                     switch (selectedReward) {
                         case RECOVERY:
-                            player.changeHP(25);
+                            player.heal(25);
                             break;
                         case POWER:
-                            player.changePower(12);
+                            player.setPower(12);
                             break;
                     }
                 }
