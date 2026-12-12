@@ -105,7 +105,7 @@ public final class Main {
                             player.heal(25);
                             break;
                         case POWER:
-                            player.setPower(12);
+                            player.setPower(2);
                             break;
                     }
                 }
