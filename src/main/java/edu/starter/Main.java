@@ -34,6 +34,7 @@ public final class Main {
         Enemy enemy2 = new Enemy("enemy", 45);
         Enemy[] enemies = {enemy1, enemy2};
         int enemyCount = 0;
+        boolean powerBoostHasBeenUsed = false;
         for (Enemy enemy : enemies){
             enemyCount++;
             boolean enemyisalive = true;
@@ -105,7 +106,10 @@ public final class Main {
                             player.heal(25);
                             break;
                         case POWER:
-                            player.setPower(2);
+                            if (!powerBoostHasBeenUsed) {
+                                player.setPower(2);
+                                powerBoostHasBeenUsed = true;
+                            }
                             break;
                     }
                 }
